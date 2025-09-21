@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Acquire Products</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+<body>
+    <h1>Acquire New Products</h1>
+
+    <div id="product-list">
+        <div class="product">
+            <h3>Insurance</h3>
+            <button onclick="acquireProduct('Insurance')">Acquire</button>
+        </div>
+        <div class="product">
+            <h3>Investment</h3>
+            <button onclick="acquireProduct('Investment')">Acquire</button>
+        </div>
+        <div class="product">
+            <h3>Personal Loan</h3>
+            <button onclick="acquireProduct('Personal Loan')">Acquire</button>
+        </div>
+        <div class="product">
+            <h3>Mortgage</h3>
+            <button onclick="acquireProduct('Mortgage')">Acquire</button>
+        </div>
+    </div>
+
+    <script src="{% static 'core/js/main.js' %}"></script>
+</body>
+</html>

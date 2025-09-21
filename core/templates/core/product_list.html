@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products - DANNY BANK</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #f4f7f9;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .product-card h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #34495e;
+        }
+        .product-card p {
+            font-size: 14px;
+            margin-bottom: 15px;
+            color: #555;
+        }
+        .btn {
+            display: inline-block;
+            padding: 8px 15px;
+            background-color: #2196f3;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #0b7dda;
+        }
+        .back-dashboard {
+            display: block;
+            margin: 40px auto 0 auto;
+            text-align: center;
+            max-width: 200px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Our Products</h1>
+
+    <div class="product-grid">
+        {% for product in products %}
+            <div class="product-card">
+                <h2>
+                    {% if product.name == 'investment' %}Trading Account
+                    {% else %}{{ product.get_name_display }}
+                    {% endif %}
+                </h2>
+
+                {% if product.name == 'insurance' %}
+                    <p>Secure your future and protect your assets with our comprehensive insurance plan. Monthly premium: ${{ product.price }}</p>
+                {% elif product.name == 'investment' %}
+                    <p>Trading Account. Grow your wealth with expert trading strategies. Monthly contribution: ${{ product.price }}</p>
+                {% elif product.name == 'personal_loan' %}
+                    <p>Need extra funds? Our personal loan can help you meet your financial needs. Max loan amount: ${{ product.price }}</p>
+                {% elif product.name == 'mortgage' %}
+                    <p>Plan your dream home with our mortgage solutions. Max mortgage amount: ${{ product.price }}</p>
+                {% else %}
+                    <p>{{ product.description|default:"This is a great financial product." }}</p>
+                {% endif %}
+
+                <a class="btn" href="{% url 'product_detail' product.id %}">View Details</a>
+            </div>
+        {% empty %}
+            <p>No products available at the moment.</p>
+        {% endfor %}
+    </div>
+
+    <a class="btn back-dashboard" href="{% url 'dashboard' %}">&larr; Back to Dashboard</a>
+</body>
+</html>

@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Account Details - DANNY BANK</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+        h1, h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .account-info {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background: #2196f3;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .transaction-positive {
+            color: green;
+            font-weight: bold;
+        }
+        .transaction-negative {
+            color: red;
+            font-weight: bold;
+        }
+        a.back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2196f3;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        a.back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>Account Details</h1>
+
+    <div class="account-info">
+        <p><strong>Account Type:</strong> {{ account.get_account_type_display }}</p>
+        <p><strong>Account Number:</strong> ••••{{ account.account_number|slice:"-4:" }}</p>
+        <p><strong>Balance:</strong> ${{ account.balance }}</p>
+    </div>
+
+    <h2>Transactions</h2>
+    {% if transactions %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tx in transactions %}
+                    <tr>
+                        <td>{{ tx.date }}</td>
+                        <td>{{ tx.description }}</td>
+                        <td class="{% if tx.amount > 0 %}transaction-positive{% else %}transaction-negative{% endif %}">
+                            {% if tx.amount > 0 %}+{% endif %}${{ tx.amount }}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No transactions found.</p>
+    {% endif %}
+
+    <a class="back-link" href="{% url 'dashboard' %}">&larr; Back to Dashboard</a>
+</body>
+</html>

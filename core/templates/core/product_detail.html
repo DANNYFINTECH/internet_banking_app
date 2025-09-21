@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Details - DANNY BANK</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+        h1, h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .product-info {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+        .product-info p {
+            margin: 8px 0;
+        }
+        form {
+            margin-top: 30px;
+        }
+        input[type="number"], input[type="text"] {
+            padding: 8px;
+            width: 120px;
+            margin-right: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: #2196f3;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0b7dda;
+        }
+        a.back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2196f3;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        a.back-link:hover {
+            text-decoration: underline;
+        }
+        .message {
+            background: #d4edda;
+            color: #155724;
+            padding: 10px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Product Details</h1>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="product-info">
+        <p><strong>Name:</strong>
+            {% if product.name == 'investment' %}
+                Trading Account
+            {% else %}
+                {{ product.get_name_display }}
+            {% endif %}
+        </p>
+        <p><strong>Description:</strong> {{ product.description }}</p>
+
+        {% if product.name == 'insurance' or product.name == 'investment' %}
+            <p><strong>Monthly Price:</strong> ${{ product.price }}</p>
+        {% elif product.name == 'personal_loan' or product.name == 'mortgage' %}
+            <p><strong>Credit Amount:</strong> ${{ product.price }}</p>
+        {% endif %}
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        {% if product.name == 'insurance' or product.name == 'investment' %}
+            <label for="amount"><strong>Months:</strong></label>
+            <input type="number" id="amount" name="amount" value="1" min="1">
+        {% elif product.name == 'personal_loan' or product.name == 'mortgage' %}
+            <label for="amount"><strong>Loan Amount:</strong></label>
+            <input type="number" id="amount" name="amount" value="{{ product.price }}" min="1">
+        {% else %}
+            <label for="amount"><strong>Quantity:</strong></label>
+            <input type="number" id="amount" name="amount" value="1" min="1">
+        {% endif %}
+        <button type="submit">Purchase</button>
+    </form>
+
+    <a class="back-link" href="{% url 'product_list' %}">&larr; Back to Product List</a>
+</body>
+</html>

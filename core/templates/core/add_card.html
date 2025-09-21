@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Card - DANNY BANK</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        form {
+            background: white;
+            padding: 25px 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: 600;
+            color: #34495e;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        button {
+            margin-top: 25px;
+            background-color: #2196f3;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0b7dda;
+        }
+        a.back-link {
+            display: inline-block;
+            margin-top: 20px;
+            text-align: center;
+            color: #2196f3;
+            text-decoration: none;
+            font-weight: 600;
+            width: 100%;
+        }
+        a.back-link:hover {
+            text-decoration: underline;
+        }
+        .errorlist {
+            color: red;
+            margin-top: 5px;
+            list-style: none;
+            padding-left: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Add Credit/Debit Card</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <label for="id_card_number">Card Number</label>
+        {{ form.card_number }}
+        {{ form.card_number.errors }}
+
+        <label for="id_card_type">Card Type</label>
+        {{ form.card_type }}
+        {{ form.card_type.errors }}
+
+        <label for="id_expiry_date">Expiry Date</label>
+        {{ form.expiry_date }}
+        {{ form.expiry_date.errors }}
+
+        <label for="id_cvv">CVV</label>
+        {{ form.cvv }}
+        {{ form.cvv.errors }}
+
+        <button type="submit">Add Card</button>
+    </form>
+
+    <a class="back-link" href="{% url 'dashboard' %}">&larr; Back to Dashboard</a>
+</body>
+</html>
